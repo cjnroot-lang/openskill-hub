@@ -1,6 +1,6 @@
 # OpenSkill Hub
 
-一个轻量级的 Skill 管理平台，支持 Skill 的上传、下载、检索和版本管理。
+一个轻量级的个人 Skill 仓库，支持 Skill 的上传、下载、检索和版本管理。
 
 ## 特性
 
@@ -78,18 +78,30 @@ skill-hub config --server http://localhost:16171
 # 在 skill 目录下执行
 skill-hub push .
 
+# 上传指定目录的 skill
+skill-hub push ~/.claude/skills/my-skill
+
 # 指定版本号
 skill-hub push . --version 2.0.0
+
+# 上传指定目录并指定版本号
+skill-hub push ~/.claude/skills/my-skill --version 2.0.0
 ```
 
 ### 下载 Skill
 
 ```bash
-# 下载最新版本
+# 下载最新版本到当前目录
 skill-hub pull kiven-git
 
 # 下载指定版本
 skill-hub pull kiven-git -v 1.0.0
+
+# 下载到指定目录
+skill-hub pull kiven-git -o ~/.claude/skills
+
+# 下载指定版本到指定目录
+skill-hub pull kiven-git -v 1.0.0 -o ~/.claude/skills
 ```
 
 ### 搜索 Skill
@@ -210,6 +222,10 @@ cd cli
 pip install -e .
 skill-hub --help
 ```
+
+## 联系方式
+
+- WeChat: sayu955
 
 ## License
 
